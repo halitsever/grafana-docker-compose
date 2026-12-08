@@ -20,7 +20,7 @@ It ships with a provisioned Grafana dashboard and Prometheus alert rules.<br>
 </a>
 
 - [**Project website**](https://projects.halit.org/grafana-docker-compose/) with guides and a configuration reference
-- [**Please check the article**](https://www.linkedin.com/pulse/using-grafana-system-monitoring-deep-dive-docker-halit-sever-iu6kf)
+- [**Please check the article**](https://www.halit.org/posts/grafana-deep-dive): the compose file, the Prometheus scrape config and a dashboard, step by step
 - **Grafana** with Prometheus provisioned as the default data source and a Node Exporter dashboard (CPU, memory, disk)
 - **Prometheus** scraping Node Exporter, cAdvisor and itself, with configurable retention (30 days by default)
 - **Alert rules** for instance down, CPU, memory, disk space, network errors and system load
