@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/QmfBjVw/grafana.png" height="80" width="80" alt="Grafana logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Grafana%20Docker%20Compose">
+<img src="assets/readme-banner.webp" width="100%" alt="Grafana Docker Compose stack with Prometheus and Alertmanager"/>
 
 <p align="center">
 Grafana Docker Compose stack with Prometheus, Alertmanager, Node Exporter and cAdvisor for monitoring your servers and containers.<br>
