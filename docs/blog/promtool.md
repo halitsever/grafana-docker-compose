@@ -1,26 +1,56 @@
 ---
-title: "promtool: Check Config and Unit Test Alert Rules"
+title: "promtool: Install It, Check Config and Test Alert Rules"
 titleTemplate: false
-description: "How to use promtool from the Prometheus Docker image: check config and rules, unit test an alert with test rules, read a failure, and run it all in CI."
+description: "Get the promtool command for your setup: install it with Homebrew, apt or Docker, check prometheus.yml and rules, and unit test alerts with real output."
 headline: "Catching broken Prometheus rules before they ship with promtool"
 date: "2026-11-28"
+updated: "2026-12-31"
 keyword: "promtool"
-faq: [{"q": "How do I install promtool?", "a": "It ships in the Prometheus release archives and in the prom/prometheus Docker image, so docker run --entrypoint promtool prom/prometheus:v3.16.0 works without installing anything."}, {"q": "What does promtool check config check?", "a": "The prometheus.yml syntax and every rule file it references. On this stack one command validates the config and all eight rules in prometheus/rules/node.yml."}, {"q": "Can promtool test alert rules?", "a": "Yes. promtool test rules reads a test file with input series and expected alerts at given times, evaluates the rules and prints a diff when the expected and actual alerts differ."}]
+faq: [{"q": "How do I install promtool?", "a": "On a Mac, brew install prometheus includes it. On Debian 13, apt install promtool. It is also in every Prometheus release archive and in the prom/prometheus Docker image, which needs no install."}, {"q": "What does promtool check config check?", "a": "The prometheus.yml syntax and every rule file it references. On this stack one command validates the config and all eight rules in prometheus/rules/node.yml."}, {"q": "Can promtool test alert rules?", "a": "Yes. promtool test rules reads a test file with input series and expected alerts at given times, evaluates the rules and prints a diff when the expected and actual alerts differ."}]
 ---
 
 ::: v-pre
 
 # Catching broken Prometheus rules before they ship with promtool
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-31">31 December 2026</time></p>
 
 <p class="lead">promtool is the command-line tool that ships with Prometheus. It checks configuration and rule files, runs unit tests for alerts and can send queries to a server. This repository runs it in CI on every pull request. This post shows the commands with real output, including a test for the stack's InstanceDown alert.</p>
+
+## Get your command
+
+Pick a job and how you run promtool. The command below changes as you type.
+
+:::
+
+<PromtoolCommand />
+
+::: v-pre
+
+The flags and arguments follow the [promtool reference](https://prometheus.io/docs/prometheus/latest/command-line/promtool/) for v3.16.0.
+
+## Install promtool
+
+promtool has no installer of its own. It comes with Prometheus:
+
+| System | Command |
+| --- | --- |
+| macOS | `brew install prometheus` |
+| Debian 13 | `sudo apt install promtool` |
+| Debian 12 | `sudo apt install prometheus` |
+| Any, with Docker | nothing, see below |
+
+- **macOS:** the [Homebrew formula](https://formulae.brew.sh/formula/prometheus) installs `prometheus` and `promtool`. The server does not start unless you run `brew services start prometheus`.
+- **Debian:** version 13 moved promtool into [its own package](https://packages.debian.org/trixie/promtool), so you no longer need the server on the machine that runs the checks. In version 12 it is part of the `prometheus` package.
+- **Windows, or one file only:** download the archive for your system from the [Prometheus download page](https://prometheus.io/download/), unpack it and use the `promtool` file in it. On a Mac with Apple silicon that is the `darwin-arm64` one.
+
+Check it with `promtool --version`. Distribution packages can be older than your server, and an older promtool may reject newer settings.
 
 The outputs below come from running this repository's `prometheus.yml` and `prometheus/rules/node.yml` on Prometheus v3.16.0 with node-exporter v1.12.1 in Docker on 28 November 2026. cAdvisor was not started, so its target shows as down. Values change from machine to machine; the labels and the shape of each result are what to look at.
 
 ## Run it from the Docker image
 
-There is nothing to install. The `prom/prometheus` image contains `promtool`; override the entrypoint:
+The `prom/prometheus` image contains `promtool`; override the entrypoint:
 
 ```bash
 docker run --rm --entrypoint promtool prom/prometheus:v3.16.0 --version
@@ -138,7 +168,7 @@ Alertmanager has its own checker, `amtool check-config`, which the same CI job r
 
 ### How do I install promtool?
 
-It ships in the Prometheus release archives and in the prom/prometheus Docker image, so docker run --entrypoint promtool prom/prometheus:v3.16.0 works without installing anything.
+On a Mac, brew install prometheus includes it. On Debian 13, apt install promtool. It is also in every Prometheus release archive and in the prom/prometheus Docker image, which needs no install.
 
 ### What does promtool check config check?
 

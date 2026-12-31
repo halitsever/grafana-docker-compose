@@ -4,10 +4,12 @@ import '@fontsource-variable/schibsted-grotesk'
 import '@fontsource-variable/spline-sans-mono'
 import './custom.css'
 import Landing from './Landing.vue'
+import PromtoolCommand from './PromtoolCommand.vue'
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('Landing', Landing)
+    app.component('PromtoolCommand', PromtoolCommand)
   },
 } satisfies Theme
