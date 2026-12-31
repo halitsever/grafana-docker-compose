@@ -64,6 +64,6 @@ How PromQL label_replace works: argument order, anchored regex, capture groups, 
 
 ## [Catching broken Prometheus rules before they ship with promtool](/blog/promtool)
 
-How to use promtool from the Prometheus Docker image: check config and rules, unit test an alert with test rules, read a failure, and run it all in CI.
+Get the promtool command for your setup: install it with Homebrew, apt or Docker, check prometheus.yml and rules, and unit test alerts with real output.
 
 :::
