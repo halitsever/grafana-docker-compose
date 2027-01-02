@@ -124,7 +124,7 @@ Use and between two filtering expressions. The result keeps the left-hand series
 
 ## Related posts
 
-- [The PromQL queries you need for one server, on one page](/blog/promql-cheat-sheet)
+- [PromQL cheat sheet: build a query for your own metric](/blog/promql-cheat-sheet)
 - [Using $labels and $value in Prometheus alert annotations](/blog/prometheus-alert-rule-templates)
 - [Grouping PromQL results with by and without](/blog/promql-group-by)
 - [All posts](/blog/)

@@ -42,9 +42,9 @@ Where the cAdvisor container image lives: gcr.io up to v0.55.1, ghcr.io for v0.5
 
 The cAdvisor metrics worth graphing for Docker containers: CPU, working set memory, throttling, network, filesystem and restarts, with PromQL for each one.
 
-## [The PromQL queries you need for one server, on one page](/blog/promql-cheat-sheet)
+## [PromQL cheat sheet: build a query for your own metric](/blog/promql-cheat-sheet)
 
-A PromQL cheat sheet built on a real Node Exporter stack: selectors, matchers, range vectors, rate, aggregation, comparisons and the functions alerts use.
+Type a metric and get the PromQL for its rate, sum or percentile. Plus a cheat sheet with selectors, functions, joins and the errors people hit most.
 
 ## [Writing if-then logic in PromQL with filters and bool](/blog/promql-if-function)
 

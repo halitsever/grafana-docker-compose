@@ -182,7 +182,7 @@ Yes. promtool test rules reads a test file with input series and expected alerts
 
 - [Using $labels and $value in Prometheus alert annotations](/blog/prometheus-alert-rule-templates)
 - [Alertmanager settings that keep a small server quiet](/blog/alertmanager-best-practices)
-- [The PromQL queries you need for one server, on one page](/blog/promql-cheat-sheet)
+- [PromQL cheat sheet: build a query for your own metric](/blog/promql-cheat-sheet)
 - [All posts](/blog/)
 
 :::
