@@ -108,7 +108,7 @@ No. It only changes the query result. To change labels for good, use relabel_con
 ## Related posts
 
 - [Grouping PromQL results with by and without](/blog/promql-group-by)
-- [The PromQL queries you need for one server, on one page](/blog/promql-cheat-sheet)
+- [PromQL cheat sheet: build a query for your own metric](/blog/promql-cheat-sheet)
 - [Moving Grafana dashboards around as JSON](/blog/grafana-export-import-dashboard)
 - [All posts](/blog/)
 

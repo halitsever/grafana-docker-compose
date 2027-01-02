@@ -101,7 +101,7 @@ After. The functions reference says to take rate first and aggregate afterwards,
 
 ## Related posts
 
-- [The PromQL queries you need for one server, on one page](/blog/promql-cheat-sheet)
+- [PromQL cheat sheet: build a query for your own metric](/blog/promql-cheat-sheet)
 - [Grouping PromQL results with by and without](/blog/promql-group-by)
 - [The cAdvisor container metrics worth a Grafana panel](/blog/cadvisor-metrics)
 - [All posts](/blog/)

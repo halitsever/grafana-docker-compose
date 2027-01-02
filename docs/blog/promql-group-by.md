@@ -107,7 +107,7 @@ Yes. The operators page says the clause may be used before or after the expressi
 
 ## Related posts
 
-- [The PromQL queries you need for one server, on one page](/blog/promql-cheat-sheet)
+- [PromQL cheat sheet: build a query for your own metric](/blog/promql-cheat-sheet)
 - [Counting per second in PromQL: rate, irate and increase](/blog/promql-rate)
 - [Rewriting labels at query time with label_replace](/blog/promql-label-replace)
 - [All posts](/blog/)
